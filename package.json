@@ -1,0 +1,41 @@
+{
+  "name": "primmer",
+  "version": "1.1.0",
+  "description": "Primmer · Bilingual number theory research lab",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": ".venv/bin/python -m server.app",
+    "test": ".venv/bin/python -m unittest discover -s tests -v",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check \"web/**/*.{js,css,html}\" vite.config.js playwright.config.js tests/browser/*.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drsaoudimo/Primmer.git"
+  },
+  "keywords": [],
+  "author": "Dr Mohamed Saoudi",
+  "bugs": {
+    "url": "https://github.com/drsaoudimo/Primmer/issues"
+  },
+  "homepage": "https://github.com/drsaoudimo/Primmer#readme",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "katex": "^0.19.1",
+    "lucide": "^0.468.0",
+    "vite": "^8.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@sparticuz/chromium": "^158.0.0",
+    "prettier": "^3.10.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

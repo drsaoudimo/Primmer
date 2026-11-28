@@ -2,13 +2,11 @@ package com.aistudio.dpst.analyzer.zxcvbn.dpst
 
 import java.math.BigInteger
 import java.security.SecureRandom
-import java.util.Locale
-import kotlin.math.abs
 
 object DPSTEngine {
     private val rand = SecureRandom()
 
-    // Matrix A1: Saudi Matrix Structure
+    // Original, immutable HGS-A1 values. Never tune these to improve benchmarks.
     private val A1 = arrayOf(
         longArrayOf(7, 286, 200, 176, 120, 165),
         longArrayOf(206, 75, 129, 109, 123, 111),
@@ -31,149 +29,70 @@ object DPSTEngine {
         longArrayOf(6, 3, 5, 4, 5, 6)
     )
 
-    // Improved heuristic generator based on matrix structure to guide Pollard's Rho
-    private fun getMatrixHeuristic(n: BigInteger, attempt: Int = 0): BigInteger {
-        val sum = A1.sumOf { row -> row.sum() }
-        val nMod = n.mod(BigInteger.valueOf(sum)).toInt()
-        val row = nMod % A1.size
-        val col = nMod % A1[0].size                
-        val valInMatrix = A1[row][(col + attempt) % A1[0].size]
-        return BigInteger.valueOf(valInMatrix + attempt * 19L)
-    }
-
-    // --- Saoudi Spectral Analysis ---
-    private val primes19 = longArrayOf(2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67)
-
-    // Accurate spectral gap G_S computation using Power Iteration approximation
-    private fun getSaoudiCompression(n: BigInteger): Double {
-        var compression = 0.0
-        val nModSum = n.mod(BigInteger.valueOf(1000L)).toDouble()
-        
-        for (i in 0 until A1.size - 1) {
-            var energyK = 0.0
-            var energyKNext = 0.0
-            for (j in A1[0].indices) {
-                energyK += A1[i][j] * nModSum
-                energyKNext += A1[i + 1][j] * nModSum
-            }
-            if (energyK > 0) {
-                compression += (energyKNext / energyK)
-            }
-        }
-        return compression / (A1.size - 1).toDouble()
-    }
-
-    private fun getSpectralD(n: BigInteger): BigInteger {
-        val compression = getSaoudiCompression(n)                
-        // SST Formula: d ≈ exp(C * Compression) * sqrt(N)
-        val sqrtN = n.sqrt().toDouble()
-        val cFactor = 0.742
-        val dEst = (sqrtN * Math.exp(cFactor * Math.log(compression + 1.0))).toBigDecimal().toBigInteger()
-        return dEst.abs()
-    }
-
-    // Modern factorization: Saoudi-Guided Pollard's Rho
+    /**
+     * Bounded, A1-seeded Pollard rho. A1 only supplies parameters;
+     * no spectral speedup is established. Above trivial trial factors,
+     * primality uses BigInteger's probabilistic test (certainty 80).
+     * A timeout is never represented as a prime or a complete factorization.
+     */
     fun factorizeAll(n: BigInteger): List<BigInteger> {
-        if (n < BigInteger.valueOf(2)) return emptyList()
-        
-        // Quick Spectral Factorization Try (SST)
-        val saoudiD = getSpectralD(n)
-        val saoudiDsq = saoudiD.multiply(saoudiD)
-        val fourN = n.multiply(BigInteger.valueOf(4))
-        val discriminant = saoudiDsq.add(fourN)
-        val rootD = discriminant.sqrt()
-        
-        if (rootD.multiply(rootD) == discriminant) {
-            val p = rootD.subtract(saoudiD).divide(BigInteger.valueOf(2))
-            if (p > BigInteger.ONE && n.remainder(p) == BigInteger.ZERO) {
-                return listOf(p, n.divide(p)).sorted()
+        require(n >= BigInteger.valueOf(2)) { "N must be at least 2" }
+        require(n.bitLength() <= 1024) { "Maximum input size: 1024 bits" }
+        val deadline = System.nanoTime() + 5_000_000_000L
+        var iterations = 0
+        fun tick() {
+            iterations++
+            if (iterations > 350_000 || System.nanoTime() >= deadline || Thread.currentThread().isInterrupted) {
+                throw IllegalStateException("Budget exhausted; no complete factorization. / انتهت الميزانية؛ التحليل غير مكتمل.")
             }
         }
-
-        // Fallback to Guided Brent's Pollard's Rho
-        val factors = mutableListOf<BigInteger>()
-        var tempN = n
-        // ... (trial division snippet continues below)
-        // 1. Trial division for small factors
-        if (tempN.remainder(BigInteger.valueOf(2)) == BigInteger.ZERO) {
-            while (tempN.remainder(BigInteger.valueOf(2)) == BigInteger.ZERO) {
-                factors.add(BigInteger.valueOf(2))
-                tempN = tempN.divide(BigInteger.valueOf(2))
-            }
-        }
-        
-        var divisor = BigInteger.valueOf(3)
-        while (divisor.multiply(divisor) <= tempN && divisor < BigInteger.valueOf(10000)) {
-            while (tempN.remainder(divisor) == BigInteger.ZERO) {
-                factors.add(divisor)
-                tempN = tempN.divide(divisor)
-            }
-            divisor = divisor.add(BigInteger.valueOf(2))
-        }
-        
-        // 2. Guided Brent's Pollard's Rho algorithm
-        if (tempN > BigInteger.ONE) {
-            recursivePollardRho(tempN, factors)
-        }
-        
-        return factors.sorted()
-    }
-
-    private fun recursivePollardRho(n: BigInteger, factors: MutableList<BigInteger>) {
-        if (n == BigInteger.ONE) return
-        if (n.isProbablePrime(10)) {
-            factors.add(n)
-            return
-        }
-        
-        var d = pollardRho(n)
-        recursivePollardRho(d, factors)
-        recursivePollardRho(n.divide(d), factors)
-    }
-
-    private fun pollardRho(n: BigInteger): BigInteger {
-        var attempt = 0
-        while (true) {
-            val d = pollardRhoBrent(n, attempt)
-            if (d != n) return d
-            attempt++
-        }
-    }
-
-    private fun pollardRhoBrent(n: BigInteger, attempt: Int): BigInteger {
-        var y = BigInteger(n.bitLength(), rand).mod(n.subtract(BigInteger.ONE)).add(BigInteger.ONE)
-        var c = getMatrixHeuristic(n, attempt).mod(n.subtract(BigInteger.ONE)).add(BigInteger.ONE)
-        val m = getMatrixHeuristic(n, attempt + 1).mod(n.subtract(BigInteger.ONE)).add(BigInteger.ONE)
-        
-        var g = BigInteger.ONE
-        var r = BigInteger.ONE
-        var q = BigInteger.ONE
-        var x: BigInteger
-        var ys = BigInteger.ZERO
-        
-        while (g == BigInteger.ONE) {
-            x = y
-            for (i in 0 until r.toInt()) {
-                y = y.multiply(y).mod(n).add(c).mod(n)
-            }
-            var k = BigInteger.ZERO
-            while (k < r && g == BigInteger.ONE) {
-                ys = y
-                val limit = minOf(m.toInt(), r.subtract(k).toInt())
-                for (i in 0 until limit) {
-                    y = y.multiply(y).mod(n).add(c).mod(n)
-                    q = q.multiply(x.subtract(y).abs()).mod(n)
+        fun rho(value: BigInteger): BigInteger {
+            val one = BigInteger.ONE
+            if (!value.testBit(0)) return BigInteger.valueOf(2)
+            var attempt = 0
+            while (true) {
+                tick()
+                val row = A1[attempt % A1.size]
+                val c = BigInteger.valueOf(row[2] + attempt * 19L).mod(value.subtract(one)).add(one)
+                var x = BigInteger(value.bitLength(), rand).mod(value.subtract(one)).add(one)
+                var y = x
+                var d = one
+                while (d == one) {
+                    tick()
+                    x = x.multiply(x).add(c).mod(value)
+                    y = y.multiply(y).add(c).mod(value)
+                    y = y.multiply(y).add(c).mod(value)
+                    d = x.subtract(y).abs().gcd(value)
                 }
-                g = q.gcd(n)
-                k = k.add(m)
+                if (d != value) return d
+                attempt++
             }
-            r = r.multiply(BigInteger.TWO)
         }
-        
-        if (g == n) {
-            // Backtrack if failed - return original to signal try again with different attempt in loop
-            return n
+        val pending = java.util.ArrayDeque<BigInteger>()
+        val factors = mutableListOf<BigInteger>()
+        pending.add(n)
+        while (!pending.isEmpty()) {
+            tick()
+            var value = pending.removeLast()
+            if (value == BigInteger.ONE) continue
+            for (small in intArrayOf(2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47)) {
+                val p = BigInteger.valueOf(small.toLong())
+                while (value.mod(p) == BigInteger.ZERO) {
+                    tick()
+                    factors.add(p)
+                    value = value.divide(p)
+                }
+            }
+            if (value == BigInteger.ONE) continue
+            if (value.isProbablePrime(80)) {
+                factors.add(value)
+            } else {
+                val divisor = rho(value)
+                pending.add(divisor)
+                pending.add(value.divide(divisor))
+            }
         }
-        return g
+        check(factors.fold(BigInteger.ONE) { product, factor -> product.multiply(factor) } == n)
+        return factors.sorted()
     }
 }

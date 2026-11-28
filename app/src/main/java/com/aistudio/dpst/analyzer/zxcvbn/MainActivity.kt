@@ -89,7 +89,7 @@ fun DPSTAnalyzerScreen(modifier: Modifier = Modifier) {
         Column(modifier = Modifier.padding(vertical = 16.dp)) {
             Text(stringResource(R.string.terminal_title), style = MaterialTheme.typography.labelSmall, color = Color(0xFF6366F1))
             Text(stringResource(R.string.subtitle), style = MaterialTheme.typography.bodySmall, color = Color(0xFF64748B))
-            Text("مفعل: التحليل الموجه بالمصفوفة (Saoudi Matrix)", style = MaterialTheme.typography.labelSmall, color = Color(0xFF10B981))
+            Text("Pollard ρ · A1 seeds · لا تسريع مثبت · 5s budget", style = MaterialTheme.typography.labelSmall, color = Color(0xFF10B981))
         }
 
         OutlinedTextField(
@@ -108,17 +108,17 @@ fun DPSTAnalyzerScreen(modifier: Modifier = Modifier) {
 
         Button(
             onClick = {
-                val cleanedInput = input.filter { it.isDigit() }
-                if (cleanedInput.isEmpty()) {
+                val cleanedInput = input.trim()
+                if (!cleanedInput.matches(Regex("[0-9]{1,309}"))) {
                     result = context.getString(R.string.error_invalid_input)
                 } else {
                     isLoading = true
                     scope.launch(Dispatchers.Default) {
                         try {
                             val n = try { BigInteger(cleanedInput) } catch (e: Exception) { null }
-                            if (n != null) {
+                            if (n != null && n >= BigInteger.valueOf(2) && n.bitLength() <= 1024) {
                                 val factors = DPSTEngine.factorizeAll(n)
-                                val res = if (factors.isNotEmpty()) factors.joinToString(" × ") { it.toString() } else "عدد أولي"
+                                val res = factors.joinToString(" × ") { it.toString() } + "\nعوامل محتملة الأولية؛ حاصل الضرب متحقق منه."
                                 withContext(Dispatchers.Main) {
                                     result = res
                                     isLoading = false
@@ -148,6 +148,7 @@ fun DPSTAnalyzerScreen(modifier: Modifier = Modifier) {
             }
         }
 
+        Text("© Dr Mohamed Saoudi · +213657348908", style = MaterialTheme.typography.labelSmall, color = Slate500)
         Spacer(modifier = Modifier.height(16.dp))
 
         result?.let { res ->

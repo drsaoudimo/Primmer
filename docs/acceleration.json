@@ -1,0 +1,503 @@
+{
+  "recorded_utc": "2026-11-28T11:27:49.520527+00:00",
+  "environment": {
+    "python": "3.11.2",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "sympy": "1.14.0",
+    "gmpy2": "2.3.2",
+    "python-flint": "0.9.0"
+  },
+  "seed": 2026,
+  "repetitions": 5,
+  "worker_ipc": {
+    "input": "10403",
+    "cold_retire_every_job": {
+      "median_ms": 332.80779,
+      "samples_ms": [
+        321.73708,
+        328.206225,
+        358.214016,
+        332.80779,
+        365.53721
+      ]
+    },
+    "warm_reuse": {
+      "median_ms": 0.257251,
+      "samples_ms": [
+        0.326436,
+        0.401035,
+        0.257251,
+        0.174943,
+        0.165303
+      ]
+    },
+    "cold_over_warm_ratio": 1293.708,
+    "scope": "Spawn/import + dispatch + IPC; no HTTP and no response cache."
+  },
+  "li_uncached_arb": {
+    "median_ms": 2.658831,
+    "samples_ms": [
+      3.642997,
+      2.723432,
+      2.658831,
+      2.546609,
+      2.610776
+    ]
+  },
+  "ecm": {
+    "B1": 1000,
+    "curves": 4,
+    "max_work_units": 80000,
+    "max_seconds": 2,
+    "rows": [
+      {
+        "n": "557870220449",
+        "bits": 40,
+        "generating_factors": [
+          "649217",
+          "859297"
+        ],
+        "a1": {
+          "median_ms": 3.189975,
+          "samples_ms": [
+            3.774764,
+            3.085524,
+            3.092238,
+            3.203229,
+            3.189975
+          ],
+          "result": {
+            "n": "557870220449",
+            "factor": "859297",
+            "cofactor": "649217",
+            "found": true,
+            "split_verified": true,
+            "input_primality": null,
+            "stop_reason": "factor_found",
+            "curves_attempted": 2,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 1799,
+            "gcd_calls": 209,
+            "steps": 1801,
+            "B1": 1000,
+            "elapsed_ms": 3.181,
+            "schedule": "A1-Gram \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        },
+        "prng": {
+          "median_ms": 0.194686,
+          "samples_ms": [
+            0.268248,
+            0.196109,
+            0.192465,
+            0.176055,
+            0.194686
+          ],
+          "result": {
+            "n": "557870220449",
+            "factor": "859297",
+            "cofactor": "649217",
+            "found": true,
+            "split_verified": true,
+            "input_primality": null,
+            "stop_reason": "factor_found",
+            "curves_attempted": 1,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 92,
+            "gcd_calls": 12,
+            "steps": 93,
+            "B1": 1000,
+            "elapsed_ms": 0.19,
+            "schedule": "PRNG \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        }
+      },
+      {
+        "n": "8071938304873767397",
+        "bits": 63,
+        "generating_factors": [
+          "10110571",
+          "798366215407"
+        ],
+        "a1": {
+          "median_ms": 0.459555,
+          "samples_ms": [
+            0.459555,
+            0.511707,
+            0.420955,
+            0.495208,
+            0.419214
+          ],
+          "result": {
+            "n": "8071938304873767397",
+            "factor": "10110571",
+            "cofactor": "798366215407",
+            "found": true,
+            "split_verified": true,
+            "input_primality": null,
+            "stop_reason": "factor_found",
+            "curves_attempted": 1,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 221,
+            "gcd_calls": 31,
+            "steps": 222,
+            "B1": 1000,
+            "elapsed_ms": 0.415,
+            "schedule": "A1-Gram \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        },
+        "prng": {
+          "median_ms": 10.10189,
+          "samples_ms": [
+            13.422412,
+            10.10189,
+            10.115448,
+            10.100399,
+            10.080279
+          ],
+          "result": {
+            "n": "8071938304873767397",
+            "factor": null,
+            "cofactor": "8071938304873767397",
+            "found": false,
+            "split_verified": false,
+            "input_primality": null,
+            "stop_reason": "curve_limit",
+            "curves_attempted": 4,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 6064,
+            "gcd_calls": 680,
+            "steps": 6068,
+            "B1": 1000,
+            "elapsed_ms": 10.071,
+            "schedule": "PRNG \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        }
+      },
+      {
+        "n": "1129300170041708930944244669",
+        "bits": 90,
+        "generating_factors": [
+          "988502783",
+          "1142434993065375043"
+        ],
+        "a1": {
+          "median_ms": 11.388729,
+          "samples_ms": [
+            11.388729,
+            11.480969,
+            12.994149,
+            11.380878,
+            11.354189
+          ],
+          "result": {
+            "n": "1129300170041708930944244669",
+            "factor": null,
+            "cofactor": "1129300170041708930944244669",
+            "found": false,
+            "split_verified": false,
+            "input_primality": null,
+            "stop_reason": "curve_limit",
+            "curves_attempted": 4,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 6064,
+            "gcd_calls": 680,
+            "steps": 6068,
+            "B1": 1000,
+            "elapsed_ms": 11.343,
+            "schedule": "A1-Gram \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        },
+        "prng": {
+          "median_ms": 11.336754,
+          "samples_ms": [
+            11.344417,
+            11.336754,
+            13.15923,
+            11.327219,
+            11.270042
+          ],
+          "result": {
+            "n": "1129300170041708930944244669",
+            "factor": null,
+            "cofactor": "1129300170041708930944244669",
+            "found": false,
+            "split_verified": false,
+            "input_primality": null,
+            "stop_reason": "curve_limit",
+            "curves_attempted": 4,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 6064,
+            "gcd_calls": 680,
+            "steps": 6068,
+            "B1": 1000,
+            "elapsed_ms": 11.261,
+            "schedule": "PRNG \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        }
+      },
+      {
+        "n": "97502070721684375404037412827247292647977727",
+        "bits": 147,
+        "generating_factors": [
+          "986813",
+          "98805012420473154897673027034754601579"
+        ],
+        "a1": {
+          "median_ms": 6.724134,
+          "samples_ms": [
+            7.57388,
+            6.728802,
+            6.724134,
+            6.710518,
+            6.702611
+          ],
+          "result": {
+            "n": "97502070721684375404037412827247292647977727",
+            "factor": "986813",
+            "cofactor": "98805012420473154897673027034754601579",
+            "found": true,
+            "split_verified": true,
+            "input_primality": null,
+            "stop_reason": "factor_found",
+            "curves_attempted": 2,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 2712,
+            "gcd_calls": 308,
+            "steps": 2714,
+            "B1": 1000,
+            "elapsed_ms": 6.695,
+            "schedule": "A1-Gram \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        },
+        "prng": {
+          "median_ms": 4.166478,
+          "samples_ms": [
+            4.165692,
+            4.160233,
+            4.216401,
+            4.187393,
+            4.166478
+          ],
+          "result": {
+            "n": "97502070721684375404037412827247292647977727",
+            "factor": "986813",
+            "cofactor": "98805012420473154897673027034754601579",
+            "found": true,
+            "split_verified": true,
+            "input_primality": null,
+            "stop_reason": "factor_found",
+            "curves_attempted": 2,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 1702,
+            "gcd_calls": 196,
+            "steps": 1704,
+            "B1": 1000,
+            "elapsed_ms": 4.16,
+            "schedule": "PRNG \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        }
+      },
+      {
+        "n": "12374621675318261040195523434838860460014629544840976172442840310069",
+        "bits": 223,
+        "generating_factors": [
+          "10246463",
+          "1207696907246750516758370516229733173292542953099130516788363"
+        ],
+        "a1": {
+          "median_ms": 6.391971,
+          "samples_ms": [
+            6.086884,
+            6.391971,
+            7.078603,
+            6.166234,
+            7.215187
+          ],
+          "result": {
+            "n": "12374621675318261040195523434838860460014629544840976172442840310069",
+            "factor": "10246463",
+            "cofactor": "1207696907246750516758370516229733173292542953099130516788363",
+            "found": true,
+            "split_verified": true,
+            "input_primality": null,
+            "stop_reason": "factor_found",
+            "curves_attempted": 2,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 1962,
+            "gcd_calls": 229,
+            "steps": 1964,
+            "B1": 1000,
+            "elapsed_ms": 7.192,
+            "schedule": "A1-Gram \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        },
+        "prng": {
+          "median_ms": 6.04909,
+          "samples_ms": [
+            6.04909,
+            6.551494,
+            5.234307,
+            5.453469,
+            7.350704
+          ],
+          "result": {
+            "n": "12374621675318261040195523434838860460014629544840976172442840310069",
+            "factor": "10246463",
+            "cofactor": "1207696907246750516758370516229733173292542953099130516788363",
+            "found": true,
+            "split_verified": true,
+            "input_primality": null,
+            "stop_reason": "factor_found",
+            "curves_attempted": 2,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 1831,
+            "gcd_calls": 213,
+            "steps": 1833,
+            "B1": 1000,
+            "elapsed_ms": 7.336,
+            "schedule": "PRNG \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        }
+      },
+      {
+        "n": "1188404243126201389808818480315765805027291036757829930037467984651719109115179901427083678604285109",
+        "bits": 330,
+        "generating_factors": [
+          "910165687",
+          "1305700994994993026812291244193834133221164858918516810706211543494189216908129718833361907"
+        ],
+        "a1": {
+          "median_ms": 24.782855,
+          "samples_ms": [
+            27.935164,
+            24.782855,
+            22.875063,
+            25.279708,
+            21.777214
+          ],
+          "result": {
+            "n": "1188404243126201389808818480315765805027291036757829930037467984651719109115179901427083678604285109",
+            "factor": null,
+            "cofactor": "1188404243126201389808818480315765805027291036757829930037467984651719109115179901427083678604285109",
+            "found": false,
+            "split_verified": false,
+            "input_primality": null,
+            "stop_reason": "curve_limit",
+            "curves_attempted": 4,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 6064,
+            "gcd_calls": 680,
+            "steps": 6068,
+            "B1": 1000,
+            "elapsed_ms": 21.753,
+            "schedule": "A1-Gram \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        },
+        "prng": {
+          "median_ms": 21.45371,
+          "samples_ms": [
+            27.359867,
+            24.688904,
+            21.327103,
+            21.45371,
+            21.143595
+          ],
+          "result": {
+            "n": "1188404243126201389808818480315765805027291036757829930037467984651719109115179901427083678604285109",
+            "factor": null,
+            "cofactor": "1188404243126201389808818480315765805027291036757829930037467984651719109115179901427083678604285109",
+            "found": false,
+            "split_verified": false,
+            "input_primality": null,
+            "stop_reason": "curve_limit",
+            "curves_attempted": 4,
+            "curves_limit": 4,
+            "curves_rejected": 0,
+            "ladder_bits": 6064,
+            "gcd_calls": 680,
+            "steps": 6068,
+            "B1": 1000,
+            "elapsed_ms": 21.121,
+            "schedule": "PRNG \u2192 Suyama",
+            "stage2_implemented": false,
+            "a1_speedup_proven": false
+          }
+        }
+      }
+    ],
+    "scope": "In-process, no HTTP/IPC; alternating schedule order; early exit on split.",
+    "a1_found": 4,
+    "prng_found": 3,
+    "a1_speedup_proven": false
+  },
+  "http": {
+    "factor_uncached": {
+      "median_ms": 0.975934,
+      "samples_ms": [
+        5.774911,
+        1.314646,
+        0.975934,
+        0.931932,
+        0.917756
+      ]
+    },
+    "li_cached": {
+      "median_ms": 0.812816,
+      "samples_ms": [
+        0.77643,
+        0.829894,
+        0.848902,
+        0.812816,
+        0.73372
+      ]
+    },
+    "last_factor_runtime": {
+      "cache_hit": false,
+      "wall_ms": 0.267,
+      "worker_reused": true,
+      "mode": "worker"
+    },
+    "last_li_runtime": {
+      "cache_hit": true,
+      "wall_ms": 0.095,
+      "worker_reused": false,
+      "mode": "cache"
+    },
+    "scope": "Localhost HTTP, live server; not browser render or WAN latency."
+  },
+  "rh_proven": false
+}
