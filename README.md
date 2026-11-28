@@ -9,13 +9,16 @@ scientific limits. No API key is embedded in the project.
 
 ## Run the web laboratory
 
-Requirements: **Python 3.11+**, **Node.js 22.12+**, npm.
-Native GMP/primecount/FLINT wheels were tested on Linux x86_64 with Python 3.11.
-Other platforms require compatible wheels or the native build toolchain.
+Installation targets: **CPython 3.11–3.14**, **Node.js 22.12+**, npm.
+The full application was tested on Linux x86_64 with Python 3.11; Python 3.14
+has dependency-resolution checks, not a full runtime test here. Native
+GMP/primecount/FLINT wheels must match your OS, architecture and Python ABI.
+Python 3.15, PyPy and other configurations are not validated.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
 npm ci
 npm run build
 npm start
@@ -24,6 +27,35 @@ npm start
 Open **http://localhost:8000**. The server binds to `0.0.0.0`, serves only `dist/`,
 and exposes a same-origin `/api/`. All core mathematical tools work without AI
 or an external network connection after installation.
+
+### Installation troubleshooting
+
+`No matching distribution found for cysignals==1.12.5` can occur with Python 3.14:
+that release declares `Python >=3.9,<3.14`. The requirements now select **1.12.5
+on Python 3.11–3.13** and **1.13.1 on Python 3.14**; `primecountpy` needs cysignals,
+so do not simply remove it or install with `--no-deps`.
+
+After updating this branch, retry using the **same interpreter as your virtual
+environment**:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Here `python` means the activated virtual environment's interpreter. On Windows,
+activate with `.venv\Scripts\Activate.ps1` in PowerShell, or run
+`.venv\Scripts\python.exe` explicitly (the Unix examples above use `.venv/bin/`).
+The package.json start/test scripts use Unix paths; in Windows run the backend as
+`python -m server.app`, and Python tests as `python -m unittest discover -s tests -v`.
+
+If it still fails, collect `python --version`,
+`python -c "import platform; print(platform.platform(), platform.machine())"`,
+`python -m pip --version`, and the preceding pip error lines. An unsupported
+architecture/ABI, outdated pip or a package mirror missing the release can produce
+similar errors. Inspect your configured package index locally; redact credentials
+from any diagnostics you share. As a known-tested alternative, create a **new**
+Python 3.11 environment (do not reuse an environment made with another version).
 
 For frontend development, run `npm start` and `npm run dev` in separate terminals.
 Vite proxies `/api/` to the Python server; the browser never calls a separate
