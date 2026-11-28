@@ -1,0 +1,19 @@
+# Web / Python local runtime
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+*.log
+# Android local outputs
+.gradle/
+local.properties
+**/build/
+
+.cache/
+.build-outputs/
