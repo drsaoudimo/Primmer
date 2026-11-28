@@ -1,6 +1,6 @@
 # Web / Python local runtime
 node_modules/
-dist/
+# dist/ is intentionally versioned for ready-to-upload static hosting.
 .venv/
 __pycache__/
 .pytest_cache/

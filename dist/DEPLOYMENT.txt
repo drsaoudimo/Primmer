@@ -1,0 +1,31 @@
+Primmer — ملفات الواجهة الثابتة الجاهزة للرفع
+================================================
+
+1. فك ضغط هذا الملف.
+2. ارفع index.html وfavicon.svg ومجلد assets معاً إلى مجلد موقعك.
+   يجب أن يكون index.html في جذر المجلد المنشور، لا داخل مجلد إضافي غير مقصود.
+3. يمكن نشر الواجهة في جذر الموقع أو مجلد فرعي؛ مسارات ملفات البناء نسبية.
+4. افتح عنوان الموقع عبر HTTP أو HTTPS، لا بالنقر على index.html عبر file://.
+5. التنقل يستخدم #، لذلك لا تحتاج الواجهة إلى قواعد إعادة توجيه SPA.
+
+مهم: هذه حزمة واجهة ثابتة، وليست نسخة مستقلة من محرك الحساب.
+تعرض الواجهة العربية والفرنسية والخطوط والصيغ المضمّنة محلياً.
+التفكيك وحساب الأوليات والتحقق ومختبر RH وECM وSAT والذكاء الاصطناعي
+تحتاج إلى خادم Python. لا يحتوي ZIP على Python أو المكتبات أو API keys.
+على استضافة ثابتة فقط سيظهر «الخادم غير متاح» ولن تعمل طلبات الحساب.
+لتشغيل الخدمات، شغّل خادم المشروع على استضافة مناسبة ووجّه /api/*
+من نفس نطاق الواجهة إلى ذلك الخادم باستخدام reverse proxy.
+مسار /api يبدأ من جذر النطاق حتى عند نشر الواجهة في مجلد فرعي.
+احفظ مفتاح OpenRouter في بيئة الخادم فقط، وليس في هذه الملفات.
+
+Déploiement statique
+===================
+Extraire l'archive puis publier index.html, favicon.svg et le dossier assets
+ensemble. Les chemins des ressources sont relatifs : racine ou sous-dossier.
+Servir via HTTP(S), pas file://. Navigation par fragments (#), sans réécriture SPA.
+Cette archive contient uniquement l'interface. Les calculs et l'IA nécessitent
+le serveur Python du projet et un reverse proxy /api/* sur le même domaine.
+Sans backend, « Serveur indisponible » est attendu et les calculs sont indisponibles.
+Aucun interpréteur Python, dépendance native ou secret n'est inclus.
+
+© 2026 الدكتور محمد سعودي · Dr Mohamed Saoudi · +213657348908
